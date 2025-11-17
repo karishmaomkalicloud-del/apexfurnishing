@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apex Furnishings — Test Page</title>
+
+  <!-- GA4 tag: replace G-XXXXXXXXXX with your Measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX'); // <-- replace here
+  </script>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin:40px; color:#333; }
+    header { background:#800000; color:white; padding:20px; border-radius:8px; }
+    .container { margin-top:20px; max-width:720px; }
+    button { background:#800000; color:white; padding:10px 16px; border:none; border-radius:6px; cursor:pointer; }
+    button:hover { opacity:0.95; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Apex Furnishings — Demo Test Page</h1>
+  </header>
+
+  <div class="container">
+    <p>This is a simple test page to validate Google Analytics (GA4) tracking for Apex Furnishings.</p>
+
+    <button id="contactBtn">Click to simulate contact</button>
+  </div>
+
+  <script>
+    // Example custom event on button click
+    document.getElementById('contactBtn').addEventListener('click', function() {
+      gtag('event', 'contact_button_click', {
+        'event_category': 'engagement',
+        'event_label': 'Contact Button - Demo Page'
+      });
+      alert('Event sent to GA4: contact_button_click');
+    });
+  </script>
+</body>
+</html>
